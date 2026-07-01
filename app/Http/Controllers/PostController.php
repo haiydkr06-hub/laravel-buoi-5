@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-
+use App\Http\Requests\StorePostRequest;
 class PostController extends Controller
 {
     public function index()
@@ -33,7 +33,27 @@ class PostController extends Controller
             ]
         ]);
 
-        // Trả dữ liệu về đúng thư mục view 'posts' và file 'index' vừa đổi tên ở Bước 1
         return view('posts.index', compact('posts'));
+    }
+
+    /**
+     * Hiển thị Form tạo bài viết mới
+     */
+    public function create()
+    {
+        return view('posts.create');
+    }
+
+    /**
+     * Xử lý dữ liệu gửi lên và tiến hành Validate lỗi
+     */
+    public function store(StorePostRequest $request)
+    {
+        $request->validate([
+            'title'   => 'required|string|min:5|max:255',
+            'content' => 'required|string|min:10',
+        ]);
+
+        return redirect()->route('posts.index')->with('success', 'Tạo thành công!');
     }
 }

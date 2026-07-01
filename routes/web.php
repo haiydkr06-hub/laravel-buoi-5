@@ -9,6 +9,12 @@ Route::get('/', function () {
     return view('welcome');
 })->name('home');
 
+// Route hiển thị form tạo bài viết mới
+Route::get('/posts/create', [PostController::class, 'create'])->name('posts.create');
+
+// Route xử lý nhận dữ liệu từ form và thực hiện validate
+Route::post('/posts', [PostController::class, 'store'])->name('posts.store');
+
 // 2. Định nghĩa route cho danh sách bài viết Lab 2
 Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
 
